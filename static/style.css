@@ -1,0 +1,277 @@
+:root {
+    --ink: #16243a;
+    --ink-soft: #52617a;
+    --paper: #ffffff;
+    --bg: #e9eff3;
+    --line: #d5dee6;
+    --brand: #1f6f8b;
+    --brand-dark: #165469;
+    --danger: #c9384a;
+    --spine-0: #1f6f8b;
+    --spine-1: #e0a030;
+    --spine-2: #6b4c9a;
+    --spine-3: #3f8f5f;
+    --spine-4: #d2566a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 10% 0%, #cfe3ec 0, transparent 45%),
+        radial-gradient(circle at 100% 100%, #dfe6f1 0, transparent 40%),
+        var(--bg);
+    min-height: 100vh;
+    padding: 48px 20px;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 20px 50px -25px rgba(22, 36, 58, 0.35);
+}
+
+.container.narrow {
+    max-width: 520px;
+}
+
+/* ---------- Header ---------- */
+.header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.title {
+    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.subtitle {
+    margin-top: 6px;
+    color: var(--ink-soft);
+    font-size: 15px;
+}
+
+.title.center {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 32px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #f3f6f9;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    background: #e7edf2;
+    border-color: #bccad6;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn.primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.btn.primary:hover {
+    background: var(--brand-dark);
+    border-color: var(--brand-dark);
+}
+
+.btn.danger {
+    background: #fff;
+    border-color: #efc3c9;
+    color: var(--danger);
+}
+
+.btn.danger:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+}
+
+.btn.small {
+    padding: 7px 14px;
+    font-size: 13px;
+}
+
+.btn:focus-visible,
+.form input:focus-visible {
+    outline: 3px solid rgba(31, 111, 139, 0.45);
+    outline-offset: 2px;
+}
+
+/* ---------- Daftar buku ---------- */
+.card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    --spine: var(--spine-0);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 168px;
+    padding: 20px 20px 18px 30px;
+    background: #fbfcfd;
+    border: 1px solid var(--line);
+    border-radius: 6px 14px 14px 6px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* punggung buku */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 12px;
+    background: var(--spine);
+    box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.12);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -16px rgba(22, 36, 58, 0.45);
+}
+
+.spine-0 { --spine: var(--spine-0); }
+.spine-1 { --spine: var(--spine-1); }
+.spine-2 { --spine: var(--spine-2); }
+.spine-3 { --spine: var(--spine-3); }
+.spine-4 { --spine: var(--spine-4); }
+
+.card h3 {
+    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 20px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.card p {
+    margin: 6px 0 18px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* ---------- Kondisi kosong ---------- */
+.empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px 20px;
+    border: 2px dashed var(--line);
+    border-radius: 14px;
+    color: var(--ink-soft);
+}
+
+.empty strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.empty .btn {
+    margin-top: 16px;
+}
+
+/* ---------- Form ---------- */
+.form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form label {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.form input {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fbfcfd;
+    font: inherit;
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form input:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px rgba(31, 111, 139, 0.15);
+    outline: none;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 560px) {
+    body { padding: 20px 12px; }
+    .container { padding: 22px; }
+    .title { font-size: 32px; }
+    .header .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Buku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container narrow">
+        <h1 class="title center">Edit Buku</h1>
+        <form method="post" class="form">
+            <label for="judul">Judul</label>
+            <input id="judul" type="text" name="judul" maxlength="100" value="{{ book.judul }}" required>
+
+            <label for="penulis">Penulis</label>
+            <input id="penulis" type="text" name="penulis" maxlength="100" value="{{ book.penulis }}" required>
+
+            <div class="form-actions">
+                <a href="{{ url_for('index') }}" class="btn">Kembali</a>
+                <button type="submit" class="btn primary">Simpan perubahan</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

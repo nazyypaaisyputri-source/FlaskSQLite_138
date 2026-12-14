@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Buku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1 class="title">Daftar Buku</h1>
+                <p class="subtitle">{{ books|length }} buku tersimpan di rak</p>
+            </div>
+            <a href="{{ url_for('add') }}" class="btn primary">+ Tambah buku</a>
+        </div>
+
+        <div class="card-list">
+            {% for b in books %}
+            <div class="card spine-{{ loop.index0 % 5 }}">
+                <div>
+                    <h3>{{ b.judul }}</h3>
+                    <p>{{ b.penulis }}</p>
+                </div>
+                <div class="card-actions">
+                    <a href="{{ url_for('edit', id=b.id) }}" class="btn small">Edit</a>
+                    <a href="{{ url_for('delete', id=b.id) }}" class="btn small danger"
+                       onclick="return confirm('Yakin ingin menghapus buku ini?');">Hapus</a>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty">
+                <strong>Rak masih kosong</strong>
+                Tambahkan buku pertamamu untuk mulai mengisi daftar.
+                <br>
+                <a href="{{ url_for('add') }}" class="btn primary">+ Tambah buku</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
